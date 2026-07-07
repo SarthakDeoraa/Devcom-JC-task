@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450" fill="none">
+  <rect width="300" height="450" fill="#141519"/>
+  <rect x="0.5" y="0.5" width="299" height="449" stroke="#2A2B33" stroke-opacity="0.5"/>
+  <g transform="translate(110, 185)">
+    <rect x="10" y="0" width="60" height="80" rx="4" stroke="#3A3B43" stroke-width="1.5" fill="none"/>
+    <circle cx="40" cy="30" r="10" stroke="#3A3B43" stroke-width="1.5" fill="none"/>
+    <path d="M20 65 L35 45 L45 55 L55 40 L60 50 L60 75 L20 75 Z" stroke="#3A3B43" stroke-width="1.5" fill="none"/>
+  </g>
+  <text x="150" y="295" text-anchor="middle" fill="#6B6D77" font-family="system-ui" font-size="13" letter-spacing="0.5">No Poster Available</text>
+</svg>

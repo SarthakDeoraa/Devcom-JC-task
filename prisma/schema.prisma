@@ -1,0 +1,84 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  password     String
+  avatar       String?
+  bio          String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  watchlist    Watchlist[]
+  collections  Collection[]
+  interactions Interaction[]
+}
+
+model Movie {
+  id           String           @id // IMDB ID (e.g. "tt3896198")
+  title        String
+  posterPath   String?
+  releaseDate  String?
+  rating       Float?
+  synopsis     String?
+  genre        String?
+  director     String?
+  actors       String?
+  runtime      String?
+  rated        String?
+  watchlists   Watchlist[]
+  collections  CollectionItem[]
+  interactions Interaction[]
+}
+
+model Watchlist {
+  id      String   @id @default(uuid())
+  userId  String
+  movieId String
+  addedAt DateTime @default(now())
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  movie   Movie    @relation(fields: [movieId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, movieId])
+}
+
+model Collection {
+  id          String           @id @default(uuid())
+  title       String
+  description String?
+  isPublic    Boolean          @default(true)
+  userId      String
+  createdAt   DateTime         @default(now())
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items       CollectionItem[]
+}
+
+model CollectionItem {
+  id           String     @id @default(uuid())
+  collectionId String
+  movieId      String
+  addedAt      DateTime   @default(now())
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  movie        Movie      @relation(fields: [movieId], references: [id], onDelete: Cascade)
+
+  @@unique([collectionId, movieId])
+}
+
+model Interaction {
+  id        String   @id @default(uuid())
+  userId    String
+  movieId   String
+  type      String   // "LIKE" | "DISLIKE" | "RATING"
+  value     Float?   // Rating value (1-5) for "RATING" type
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  movie     Movie    @relation(fields: [movieId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, movieId, type])
+}

@@ -1,26 +1,264 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================================
+   CineVault Design System — Luxurious Cinematic Theme
+   ============================================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* —— Color Palette —— */
+  --color-background: #0B0C10;
+  --color-foreground: #F0EDE8;
+  --color-surface: #141519;
+  --color-surface-hover: #1C1D24;
+  --color-border: #2A2B33;
+  --color-border-subtle: #1E1F27;
+  --color-muted: #8B8D97;
+  --color-muted-foreground: #6B6D77;
+
+  /* Pastel Accents */
+  --color-mauve: #D8B4F8;
+  --color-sage: #B2C8BA;
+  --color-rose: #E5B8B7;
+  --color-sand: #E6DFD5;
+  --color-cream: #FBF9F5;
+
+  /* Semantic Colors */
+  --color-primary: #D8B4F8;
+  --color-primary-foreground: #0B0C10;
+  --color-secondary: #1C1D24;
+  --color-secondary-foreground: #F0EDE8;
+  --color-accent: #B2C8BA;
+  --color-accent-foreground: #0B0C10;
+  --color-destructive: #E5737F;
+  --color-destructive-foreground: #0B0C10;
+
+  /* Card & Popover */
+  --color-card: #141519;
+  --color-card-foreground: #F0EDE8;
+  --color-popover: #141519;
+  --color-popover-foreground: #F0EDE8;
+
+  /* Input & Ring */
+  --color-input: #2A2B33;
+  --color-ring: #D8B4F8;
+
+  /* Rating */
+  --color-rating: #F5C842;
+
+  /* Typography */
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-inter);
+
+  /* Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================
+   Base Styles
+   ============================================================ */
+
+* {
+  border-color: var(--color-border);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   Typography
+   ============================================================ */
+
+.font-display {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+/* ============================================================
+   Glassmorphism Utilities
+   ============================================================ */
+
+.glass {
+  background: rgba(20, 21, 25, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-heavy {
+  background: rgba(11, 12, 16, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ============================================================
+   Custom Scrollbar
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(216, 180, 248, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(216, 180, 248, 0.4);
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 25%,
+    var(--color-surface-hover) 50%,
+    var(--color-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.5s ease-out forwards;
+}
+
+/* ============================================================
+   Gradient Overlays
+   ============================================================ */
+
+.gradient-bottom {
+  background: linear-gradient(
+    to top,
+    var(--color-background) 0%,
+    rgba(11, 12, 16, 0.8) 40%,
+    rgba(11, 12, 16, 0.4) 70%,
+    transparent 100%
+  );
+}
+
+.gradient-right {
+  background: linear-gradient(
+    to left,
+    var(--color-background) 0%,
+    rgba(11, 12, 16, 0.6) 50%,
+    transparent 100%
+  );
+}
+
+.gradient-left {
+  background: linear-gradient(
+    to right,
+    var(--color-background) 0%,
+    transparent 100%
+  );
+}
+
+/* ============================================================
+   Poster Card Glow
+   ============================================================ */
+
+.poster-glow {
+  transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.poster-glow:hover {
+  box-shadow:
+    0 0 30px rgba(216, 180, 248, 0.15),
+    0 0 60px rgba(216, 180, 248, 0.05);
+}
+
+/* ============================================================
+   Hide Scrollbar (for horizontal carousels)
+   ============================================================ */
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============================================================
+   Text Selection
+   ============================================================ */
+
+::selection {
+  background: rgba(216, 180, 248, 0.3);
+  color: var(--color-foreground);
 }
